@@ -1,29 +1,23 @@
 <!DOCTYPE html>
 <?php
-if (isset($_POST['submit'])) 
+if (isset($_POST['submit']))
 {
-	$to=$_POST['temail'];
-	if (!filter_var($to, FILTER_VALIDATE_EMAIL)) 
+	$to = $_POST['temail'];
+	$from = $_POST['femail'];
+	if (!filter_var($to, FILTER_VALIDATE_EMAIL) || !filter_var($from, FILTER_VALIDATE_EMAIL))
 	{
 		echo ("ENTER THE CORRECT EMAIL");
 	}
+	else
+	{
+		$fname = $_POST['fname'];
+		$lname = $_POST['lname'];
+		$message = $fname . " " . $lname . "\n" . $_POST['message'];
+		$message = wordwrap($message, 70);
+		$header = "From: " . $from;
+		$subject = "form submission";
+		mail($to, $subject, $message, $header);
 	}
-	else ($from=$_POST['femail'];
-		if (!filter_var($to,FILTER_VALIDATE_EMAIL)) 
-		{
-			echo ("Enter the Correct Email");
-		}
-		else{
-			$fname=$_POST['fname'];
-			$lname=$_POST['fname'];
-			$message=$fname.".$lname."\n".$_POST['message'];
-			$message=wordwrap($message,70);
-			$hearder="from".$from;
-			$subject="from submission";
-			mail($to, $subject, $message, $hearder);
-
-	}
-} }
 }
 ?>
 <html>
